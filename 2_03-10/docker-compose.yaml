@@ -1,0 +1,9 @@
+services:
+  frontend:
+    image: huln/frontend
+    ports:
+      - 5001:5001
+  backend:
+    image: huln/backend
+    ports:
+      - 8080:8080
