@@ -2,18 +2,14 @@ services:
   frontend:
     image: huln/frontend
     ports:
-      - 127.0.0.1:5001:5001
+      - 5001:5001
   backend:
     image: huln/backend
     ports:
-      - 127.0.0.1:8080:8080
+      - 8080:8080
     environment:
       - REQUEST_ORIGIN=http://localhost:5001
       - REDIS_HOST=redis-server
     restart: unless-stopped
   redis-server:
     image: redis
-    ports:
-      - 6379:6379
-    environment:
-      - REQUEST_ORIGIN=http://localhost:8080
